@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "CashuDevKitFFI",
-            url: "https://github.com/cashubtc/cdk-swift/releases/download/v0.18.3/CashuDevKitFFI.xcframework.zip",
-            checksum: "459f01c5e8282b3815f14e452db533a2a814112732a1c196ff5117f02c6407c3"
+            url: "https://github.com/cashubtc/cdk-swift/releases/download/v0.18.4/CashuDevKitFFI.xcframework.zip",
+            checksum: "1fb180731088f62e3ae08e2de8350a0477dc647873ca324747f135594a281322"
         ),
         .target(
             name: "Cdk",
