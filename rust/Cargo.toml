@@ -5,7 +5,7 @@ rust-version = "1.85.0"
 license = "Apache-2.0 OR MIT"
 homepage = "https://github.com/cashubtc/cdk"
 repository = "https://github.com/cashubtc/cdk.git"
-version = "0.18.8"
+version = "0.18.9"
 readme = "README.md"
 
 [lib]
@@ -18,8 +18,15 @@ name = "uniffi-bindgen-swift"
 path = "uniffi-bindgen-swift.rs"
 
 [dependencies]
-cdk-ffi = { version = "=0.18.8", default-features = false, features = ["npubcash", "nwc", "bip353"] }
+cdk-ffi = { version = "=0.18.9", default-features = false, features = ["npubcash", "nwc", "bip353"] }
+secp256k1-sys = { version = "0.10", default-features = false, features = ["lowmemory"], optional = true }
 uniffi = { version = "0.30", features = ["cli"] }
+
+[features]
+# Trade the ~1 MiB precomputed secp256k1 ecmult table for a 32 KiB table across
+# all XCFramework slices (including macOS). Kept opt-in so workspace builds do
+# not unify `lowmemory` into server/CLI binaries such as `cdk-mintd`.
+lowmemory = ["dep:secp256k1-sys"]
 
 
 [build-dependencies]
@@ -29,6 +36,7 @@ uniffi = { version = "0.30", features = ["build"] }
 
 
 [profile.release]
+opt-level = "z"
 lto = true
-strip = true
+strip = "debuginfo"
 codegen-units = 1
